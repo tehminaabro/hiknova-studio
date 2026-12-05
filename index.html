@@ -273,4 +273,4 @@ function answer(q){say('q',q.replace(/</g,'&lt;'));const l=q.toLowerCase();const
 function ask(e){e.preventDefault();const i=document.getElementById('bq');if(i.value.trim()){answer(i.value.trim());i.value=''}return false}
 const chips=document.getElementById('chips');['How much does it cost?','Is the demo free?','Does it work on WhatsApp?','What if it doesn\'t know?'].forEach(c=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=c;b.onclick=()=>answer(c);chips.appendChild(b)});
 say('r','Hi! 👋 I\'m the HIKNOVA assistant. Ask me about websites, AI assistants, the free demo or packages.');
-</script></body></html>
+</script><script src="nova-chat.js" defer></script></body></html>
