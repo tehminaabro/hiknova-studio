@@ -46,7 +46,7 @@
   var LOCAL = [
     [/urdu|اردو/i, 'جی ہاں! میں اردو میں بات کر سکتی ہوں۔ بتائیے، آپ کو کس قسم کی ویب سائٹ یا اسسٹنٹ چاہیے؟'],
     [/price|cost|how much|quote|charge|budget|rate|fee|discount|qeemat|kitn[ae]|paise|rupay|قیمت|کتنے|پیسے/i, PRICE],
-    [/demo|free|sample|try|مفت|ڈیمو/i, 'Yes! Tehmina builds a free sample of your website and assistant, usually in 1 to 2 days, and sends you a short video. No cost and no obligation.'],
+    [/demo|free|sample|try|example|video|مفت|ڈیمو/i, 'Yes! Tehmina builds a free sample website for your business, usually in 1 to 2 days, and sends you a short video. You can also watch sample websites in the "Demo websites" section on this page.'],
     [/whatsapp|text|sms/i, 'Yes. The assistant can answer on your website, WhatsApp and text, day and night, and alerts you about every new lead.'],
     [/how long|time|fast|days|when/i, 'A free demo usually takes 1 to 2 days. For the finished website, Tehmina gives you a clear date before starting.'],
     [/pehchan/i, 'Pehchan AI is Tehmina\'s own project: a missing-child and missing-person search app. It is a prototype in testing with sample data only.'],
@@ -99,7 +99,16 @@
     d.className = 'nv-m ' + (who === 'u' ? 'nv-u' : 'nv-b');
     d.textContent = text;                                  // text only: no HTML can run
     if (/[؀-ۿ]/.test(text)) d.setAttribute('dir', 'rtl');
-    (box || log).appendChild(d); (box || log).scrollTop = 1e9;
+    (box || log).appendChild(d);
+    // If Nova mentions the demo websites, add a button that scrolls to them (no links in the text itself).
+    var demos = document.getElementById('demos');
+    if (who !== 'u' && demos && /demo websites|sample websites|ڈیمو ویب سائٹس/i.test(text)) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'nv-chip'; b.style.alignSelf = 'flex-start';
+      b.textContent = '▶ See demo websites';
+      b.onclick = function () { closeChat(); demos.scrollIntoView({ behavior: 'smooth' }); };
+      (box || log).appendChild(b);
+    }
+    (box || log).scrollTop = 1e9;
     return d;
   }
   function typing(box) {
