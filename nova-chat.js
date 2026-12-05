@@ -147,6 +147,35 @@
   fab.addEventListener('click', function (e) { e.preventDefault(); panel.classList.contains('open') ? closeChat() : openChat(); });
   window.openNova = openChat;
 
+
+  // ---------- "Book a free demo" form: save to Google Sheet + email alert ----------
+  var cf = document.querySelector('#contact form');
+  if (cf) {
+    cf.removeAttribute('onsubmit'); cf.onsubmit = null;
+    var hp2 = document.createElement('input'); hp2.className = 'nv-hp'; hp2.tabIndex = -1; hp2.autocomplete = 'off'; hp2.setAttribute('aria-hidden', 'true'); hp2.name = 'company_site';
+    cf.appendChild(hp2);
+    cf.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ins = cf.querySelectorAll('input:not(.nv-hp)'), sel = cf.querySelector('select'), sb = cf.querySelector('button[type=submit],button');
+      var data = { type: 'demo_form', name: (ins[0] || {}).value || '', business: (ins[1] || {}).value || '',
+                   email: (cf.querySelector('input[type=email]') || {}).value || '', interest: sel ? sel.value : '', hp: hp2.value };
+      function thanks() {
+        cf.innerHTML = '<h3>Thank you! 🙌</h3><p class="sub">Your free demo request has reached Tehmina. She will email you personally within one working day.</p>';
+      }
+      function failed() {
+        if (sb) { sb.disabled = false; sb.textContent = 'Request my free demo →'; }
+        var m = cf.querySelector('.nv-err') || cf.appendChild(Object.assign(document.createElement('p'), { className: 'nv-err' }));
+        m.style.cssText = 'color:#E8CF95;font-size:14px;margin-top:10px';
+        m.textContent = 'Sorry, something went wrong. Please email hiknovastudio@gmail.com and Tehmina will reply within one working day.';
+      }
+      if (!NOVA_API) { failed(); return; }
+      if (sb) { sb.disabled = true; sb.textContent = 'Sending…'; }
+      fetch(NOVA_API, { method: 'POST', body: JSON.stringify(data) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) { d && d.ok ? thanks() : failed(); })
+        .catch(failed);
+    });
+  }
   // Power the "Try it live" box on the page with Nova too.
   var liveLog = document.getElementById('blog-chat');
   if (liveLog) {
