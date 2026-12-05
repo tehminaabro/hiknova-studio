@@ -5,7 +5,7 @@
    ========================================================================= */
 (function () {
   'use strict';
-  var NOVA_API = '';   // <-- paste your Apps Script URL here, e.g. 'https://script.google.com/macros/s/XXXX/exec'
+  var NOVA_API = 'https://script.google.com/macros/s/AKfycbwt7dCRxdBTJi8ESNQXBdAr1y2LRoAnQ3G99Yj2SbZhkC9T7b4lJHRFpg3TruEXE4i8/exec';   // <-- paste your Apps Script URL here, e.g. 'https://script.google.com/macros/s/XXXX/exec'
 
   var GOLD = '#C9A45C';
   var css = `
