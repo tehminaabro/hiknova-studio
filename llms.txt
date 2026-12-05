@@ -1,0 +1,24 @@
+# HIKNOVA Studio
+
+> HIKNOVA Studio builds modern, mobile-first websites and AI assistants (AI receptionists) for small businesses in the United States and worldwide. Founded by Tehmina Abro, a web designer and AI developer based in Sindh, Pakistan.
+
+## Services
+- Modern websites: fast, mobile-first, booking or quote pages, reviews, gallery, SEO and Google Maps setup.
+- AI assistant / AI receptionist: answers customers 24/7 on the website, WhatsApp and text, using only the business's own prices, hours and policies; collects leads and sends instant alerts; hands sensitive chats to a human.
+- Website + Assistant package: both built together, with lead alerts and blog setup.
+- Smart tools and apps: calculators, owner dashboards, machine-learning tools and SaaS apps.
+
+## How it works
+- Free demo first: a sample website and assistant for the client's business, usually ready in 1 to 2 days, sent with a short video. No cost, no obligation.
+- Pricing is quoted personally after the demo; clients see their website working before paying.
+- Works with any business type: barbershops, salons, real estate, rentals, landscaping, roofing, restaurants, boutiques, clinics, gyms and more.
+
+## Key pages
+- [Home](https://hiknova-studio.vercel.app/): services, demo websites, packages, FAQ, contact
+- [Blog](https://hiknova-studio.vercel.app/blog/): practical guides for small business owners
+- [Why replying in 5 minutes wins more clients than a lower price](https://hiknova-studio.vercel.app/blog/reply-in-5-minutes-wins-clients/)
+- [7 small website mistakes that quietly lose customers](https://hiknova-studio.vercel.app/blog/small-website-mistakes-that-lose-customers/)
+- [What an AI receptionist answers for a barbershop, and what it never answers](https://hiknova-studio.vercel.app/blog/ai-receptionist-for-barbershop/)
+
+## Contact
+- Email: hiknovastudio@gmail.com

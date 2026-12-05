@@ -1,0 +1,5 @@
+# Demo and colour-option pages are hidden from search with a noindex header (see vercel.json)
+User-agent: *
+Allow: /
+
+Sitemap: https://hiknova-studio.vercel.app/sitemap.xml
