@@ -37,7 +37,15 @@
   .nv-foot{font-size:11px;color:#8A8170;text-align:center;padding:0 12px 10px;background:#0E0D0B}
   .nv-foot a{color:#C9A45C}
   .nv-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-  @media(max-width:520px){.nv-panel{right:12px;bottom:84px;height:calc(100vh - 110px)}}`;
+  .nv-log{overscroll-behavior:contain}
+  html.nv-open .fab{animation:none!important}
+  @media(max-width:520px){
+    .nv-panel{left:0;right:0;top:0;bottom:auto;width:100%;max-width:100%;height:var(--nvh,100dvh);max-height:none;border-radius:0;border:0;transform:translateY(var(--nvtop,0px)) scale(.98);transition:opacity .2s ease}
+    .nv-panel.open{transform:translateY(var(--nvtop,0px))}
+    .nv-in input{font-size:16px}
+    html.nv-open,html.nv-open body{overflow:hidden;overscroll-behavior:none}
+    html.nv-open .fab{display:none!important}
+  }`;
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   // ---------- backup answers (same public facts as the backend, never prices) ----------
@@ -131,11 +139,23 @@
 
   var greeted = false;
   function openChat() {
-    panel.classList.add('open');
+    panel.classList.add('open'); document.documentElement.classList.add('nv-open'); fitPanel();
     if (!greeted) { greeted = true; bubble('b', 'Hi! I\'m Nova 👋 the HIKNOVA assistant. Ask me about websites, AI assistants or a free demo for your business.'); bubble('b', 'آپ اردو میں بھی بات کر سکتے ہیں۔'); }
-    setTimeout(function () { input.focus(); }, 250);
+    if (window.innerWidth > 520) setTimeout(function () { input.focus(); }, 250);
   }
-  function closeChat() { panel.classList.remove('open'); }
+  function closeChat() { panel.classList.remove('open'); document.documentElement.classList.remove('nv-open'); }
+  // Keep the panel steady on phones: follow the visible area (keyboard, address bar) instead of jumping
+  function fitPanel() {
+    var vv = window.visualViewport;
+    if (!vv || window.innerWidth > 520) { panel.style.removeProperty('--nvh'); panel.style.removeProperty('--nvtop'); return; }
+    panel.style.setProperty('--nvh', Math.round(vv.height) + 'px');
+    panel.style.setProperty('--nvtop', Math.round(vv.offsetTop) + 'px');
+  }
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', fitPanel);
+    window.visualViewport.addEventListener('scroll', fitPanel);
+  }
+  window.addEventListener('resize', fitPanel);
   panel.querySelector('.nv-x').onclick = closeChat;
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeChat(); });
 
