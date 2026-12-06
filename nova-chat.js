@@ -43,6 +43,7 @@
     .nv-panel{left:0;right:0;top:0;bottom:auto;width:100%;max-width:100%;height:var(--nvh,100dvh);max-height:none;border-radius:0;border:0;transform:translateY(var(--nvtop,0px)) scale(.98);transition:opacity .2s ease}
     .nv-panel.open{transform:translateY(var(--nvtop,0px))}
     .nv-in input{font-size:16px}
+    #bq,#contact input,#contact select{font-size:16px!important}
     html.nv-open,html.nv-open body{overflow:hidden;overscroll-behavior:none}
     html.nv-open .fab{display:none!important}
   }`;
@@ -204,6 +205,5 @@
     window.answer = function (q) { send(q, liveLog); };
     var bq = document.getElementById('bq'); if (bq) bq.placeholder = 'Ask Nova about websites, assistants, a free demo…';
     var chips = document.querySelectorAll('#chips .chip');
-    if (chips[0]) { chips[0].textContent = 'Can I get a free demo?'; chips[0].onclick = function () { send('Can I get a free demo?', liveLog); }; }
   }
 })();
