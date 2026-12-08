@@ -20,5 +20,19 @@
 - [7 small website mistakes that quietly lose customers](https://hiknova-studio.vercel.app/blog/small-website-mistakes-that-lose-customers/)
 - [What an AI receptionist answers for a barbershop, and what it never answers](https://hiknova-studio.vercel.app/blog/ai-receptionist-for-barbershop/)
 
+## Demo websites (examples for made-up businesses, not real clients)
+- Gold & Grain: barbershop, Denver CO
+- Sunline Realty: real estate, Tampa FL
+- Maple Row Apartments: rentals, Albany NY
+- GreenPath Landscaping: landscaping, Boise ID
+- Summit Shield Roofing: roofing, Orlando FL
+- Saffron House: restaurant, Houston TX
+- Azure Crest Properties: real estate, Dubai UAE
+- Linen & Oak Interiors: interior design, Abu Dhabi UAE
+- Cedar & Brass Joinery: carpentry, Sharjah UAE
+
+## Where
+- Based in Khairpur Mir's, Sindh, Pakistan. Works with clients in the United States, the UAE and worldwide.
+
 ## Contact
 - Email: hiknovastudio@gmail.com
