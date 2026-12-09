@@ -19,6 +19,7 @@
 - [Why replying in 5 minutes wins more clients than a lower price](https://hiknova-studio.vercel.app/blog/reply-in-5-minutes-wins-clients/)
 - [7 small website mistakes that quietly lose customers](https://hiknova-studio.vercel.app/blog/small-website-mistakes-that-lose-customers/)
 - [What an AI receptionist answers for a barbershop, and what it never answers](https://hiknova-studio.vercel.app/blog/ai-receptionist-for-barbershop/)
+- [Your Google Business Profile: a 15-minute checklist for more calls](https://hiknova-studio.vercel.app/blog/google-business-profile-checklist/)
 
 ## Demo websites (examples for made-up businesses, not real clients)
 - Gold & Grain: barbershop, Denver CO
