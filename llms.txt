@@ -1,5 +1,7 @@
 # HIKNOVA Studio
 
+Also known as: HIKNOVA, Hiknova Studio, HIKNOVA by Tehmina Abro.
+
 > HIKNOVA Studio builds modern, mobile-first websites and AI assistants (AI receptionists) for small businesses in the United States and worldwide. Founded by Tehmina Abro, a web designer and AI developer based in Sindh, Pakistan.
 
 ## Services
